@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
 import type { ReactNode } from 'react'
 import { MotionProvider } from '@chocorot/design/motion/motion-provider'
 import { ThemeProvider } from '@chocorot/design/shell/theme-provider'
@@ -7,9 +6,7 @@ import { Toaster } from '@chocorot/design/ui/sonner'
 import { TooltipProvider } from '@chocorot/design/ui/tooltip'
 import { ServiceWorkerRegister } from '../ui/service-worker-register'
 import './globals.css'
-
-const sans = Geist({ subsets: ['latin'], variable: '--font-sans' })
-const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono' })
+import { fontClass } from './fonts'
 
 // HARNESS_PUBLIC_URL is a runtime variable (compose), so the page must render per request, not at build time
 export const dynamic = 'force-dynamic'
@@ -46,7 +43,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" suppressHydrationWarning className={fontClass}>
       <body className="bg-background text-foreground font-sans antialiased">
         <ThemeProvider>
           <MotionProvider>

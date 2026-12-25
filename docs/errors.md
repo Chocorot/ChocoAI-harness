@@ -31,6 +31,10 @@ The backend's own HTTP error body is read (bounded) and kept in `detail`; contex
 - `{"t":"retrying","attempt","in","kind","msg","reset"}` before each automatic retry. `reset:true` means the reply already started: the page must discard the half-streamed text.
 - Tool failures stay in the stream as `result` events with `ok:false`.
 
+## Pages
+- A wrong address or a page that broke: `src/app/not-found.tsx`, `error.tsx` and `global-error.tsx` (the root layout broke: its own document and fonts), with the card of `@chocorot/design` 0.3.0. None of Next's own pages is shown.
+- Only the number of the error (`digest`) is shown, which stands in the container's log too. These are not in the table above and not in the `errors` table.
+
 ## What the model sees
 - Tool errors have one shape: `error[code]: what happened. hint` (`tools.ts` `err`). Codes: `edit_mismatch`, `denied`, `timeout`, `unknown_tool`, `forbidden`, `bad_args`, `not_found`, `permission`, `invalid`, `tool_failed`, `interrupted`, and from the internet tools `bad_url`, `fetch_blocked`, `fetch_failed`, `search_unavailable`, `search_failed`, plus `delegate_failed` (see internet.md, agent-mode.md). The tool table is `tools.ts` `TOOLS`; `errors.ToolError(code, message, hint)` is how a tool reports one.
 - When a run fails, a note is saved in the session as an assistant message: `[run failed: kind/code] message hint`. The next turn sees it and can adapt (for example do a smaller step after a timeout).

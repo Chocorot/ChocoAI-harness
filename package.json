@@ -13,7 +13,7 @@
     "test": "node --experimental-strip-types --test 'src/**/*.test.ts'"
   },
   "dependencies": {
-    "@chocorot/design": "0.1.0",
+    "@chocorot/design": "0.3.0",
     "better-sqlite3": "^12.0.0",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.2.6",
